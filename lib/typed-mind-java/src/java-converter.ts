@@ -5,8 +5,8 @@ import {
   DtoFieldNode,
   DtoNode,
   type EntityNode,
-  parseTypeExprText,
   ProgramNode,
+  parseTypeExprText,
   TypeDefNode,
   type TypeExprNode,
 } from '@sammons/typed-mind';
@@ -237,18 +237,16 @@ export class JavaConverter implements Converter {
         if (this.#options.includePrivateMembers) return true;
         return !p.isPrivate;
       })
-      .map(
-        (p) => {
-          const normalizedType = normalizeJavaType(p.type);
-          return new DtoFieldNode({
-            name: p.name,
-            type: normalizedType,
-            typeExpr: makeTypeExpr(p.type),
-            optionalityMarker: p.isOptional ? 'question' : 'none',
-            span: SYNTHETIC_SPAN,
-          });
-        },
-      );
+      .map((p) => {
+        const normalizedType = normalizeJavaType(p.type);
+        return new DtoFieldNode({
+          name: p.name,
+          type: normalizedType,
+          typeExpr: makeTypeExpr(p.type),
+          optionalityMarker: p.isOptional ? 'question' : 'none',
+          span: SYNTHETIC_SPAN,
+        });
+      });
 
     entities.push(
       new DtoNode({

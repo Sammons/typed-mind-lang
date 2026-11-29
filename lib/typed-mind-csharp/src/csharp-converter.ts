@@ -208,7 +208,13 @@ export class CSharpConverter implements Converter {
     }
   }
 
-  #emitClassFile(cls: ParsedClass, mod: ParsedModule, filePath: string, entities: EntityNode[], depNameMap: ReadonlyMap<string, string>): void {
+  #emitClassFile(
+    cls: ParsedClass,
+    mod: ParsedModule,
+    filePath: string,
+    entities: EntityNode[],
+    depNameMap: ReadonlyMap<string, string>,
+  ): void {
     const className = this.#names.reserve(`class:${cls.name}`, [cls.name]);
     const methods = this.#filterMethods(cls).map((m) => m.name);
     const imports = this.#remapImports(mod.imports, depNameMap);

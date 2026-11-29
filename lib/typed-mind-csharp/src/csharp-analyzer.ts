@@ -230,7 +230,10 @@ function extractProperty(node: SyntaxNode): ParsedProperty {
   let nameNode: SyntaxNode | undefined;
   for (let i = node.childCount - 1; i >= 0; i--) {
     const c = node.child(i);
-    if (c !== null && c.type === 'identifier') { nameNode = c; break; }
+    if (c !== null && c.type === 'identifier') {
+      nameNode = c;
+      break;
+    }
   }
   const name = nodeText(nameNode);
   const isStatic = hasModifier(node, 'static');
@@ -383,7 +386,10 @@ function extractClass(node: SyntaxNode, isStruct: boolean): ParsedClass {
         // types like `UserRole Role`, both the type and name are identifiers.
         let lastIdentifierIdx = -1;
         for (let i = paramNode.childCount - 1; i >= 0; i--) {
-          if (paramNode.child(i)?.type === 'identifier') { lastIdentifierIdx = i; break; }
+          if (paramNode.child(i)?.type === 'identifier') {
+            lastIdentifierIdx = i;
+            break;
+          }
         }
         const pName = lastIdentifierIdx >= 0 ? nodeText(paramNode.child(lastIdentifierIdx)!) : '';
         let pType = '';
