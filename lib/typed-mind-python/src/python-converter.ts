@@ -98,18 +98,16 @@ export class PythonConverter implements Converter {
 
           if (isDto) {
             const name = this.#names.reserve(`dto:${cls.name}`, [cls.name]);
-            const fields = cls.properties.map(
-              (prop) => {
-                const normalizedType = prop.type ? normalizePythonType(prop.type) : 'Any';
-                return new DtoFieldNode({
-                  name: prop.name,
-                  type: normalizedType,
-                  typeExpr: normalizedType !== 'Any' ? opaqueType(normalizedType) : namedType('Any'),
-                  optionalityMarker: prop.isOptional ? 'question' : 'none',
-                  span: SYNTHETIC_SPAN,
-                });
-              },
-            );
+            const fields = cls.properties.map((prop) => {
+              const normalizedType = prop.type ? normalizePythonType(prop.type) : 'Any';
+              return new DtoFieldNode({
+                name: prop.name,
+                type: normalizedType,
+                typeExpr: normalizedType !== 'Any' ? opaqueType(normalizedType) : namedType('Any'),
+                optionalityMarker: prop.isOptional ? 'question' : 'none',
+                span: SYNTHETIC_SPAN,
+              });
+            });
             entities.push(
               new DtoNode({
                 name,
