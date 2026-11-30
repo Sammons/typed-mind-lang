@@ -186,7 +186,11 @@ export function fixupEntitiesForRoundTrip(entities: EntityNode[]): void {
         ? [...new Set([...filteredImports, ...fileEntities.filter((f) => f.name !== entity.name).map((f) => f.name)])]
         : filteredImports;
       const validExtends = entity.extends !== undefined && entityNames.has(entity.extends) ? entity.extends : undefined;
-      if (imports.length !== entity.imports.length || imports.some((imp, idx) => imp !== entity.imports[idx]) || filteredImplements.length !== entity.implements.length) {
+      if (
+        imports.length !== entity.imports.length ||
+        imports.some((imp, idx) => imp !== entity.imports[idx]) ||
+        filteredImplements.length !== entity.implements.length
+      ) {
         entities[i] = new ClassFileNode({
           name: entity.name,
           path: entity.path,
