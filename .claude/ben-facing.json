@@ -1,0 +1,39 @@
+{
+  "enforceFrom": "2026-11-30T00:00:00Z",
+  "surfaces": [
+    {
+      "surface": "typedmind.sammons.io website",
+      "paths": [
+        "lib/typed-mind-static-website/src/**",
+        "lib/typed-mind-static-website/assets/**",
+        "lib/typed-mind-static-website/snippets/**",
+        "lib/typed-mind-static-website/snippets-supplementary/**",
+        "lib/typed-mind-static-website/build.ts",
+        "lib/typed-mind-static-website/generate-diagnostics.ts",
+        "lib/typed-mind/grammar.md"
+      ]
+    },
+    {
+      "surface": "Renderer web UI",
+      "paths": ["lib/typed-mind-renderer/src/**"]
+    },
+    {
+      "surface": "CLI output",
+      "paths": ["lib/typed-mind-cli/src/**"]
+    },
+    {
+      "surface": "VS Code extension",
+      "paths": [
+        "lib/typed-mind-vscode-extension/src/**",
+        "lib/typed-mind-vscode-extension/syntaxes/**",
+        "lib/typed-mind-vscode-extension/themes/**",
+        "lib/typed-mind-vscode-extension/language-configuration.json"
+      ]
+    },
+    {
+      "surface": "Published package README",
+      "paths": ["README.md", "lib/*/README.md"]
+    }
+  ],
+  "exclude": []
+}
