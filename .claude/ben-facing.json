@@ -28,7 +28,14 @@
     {
       "surface": "Diagnostics text",
       "paths": [
-        "lib/typed-mind/src/**"
+        "lib/typed-mind/src/**",
+        "lib/typed-mind-lsp/src/**",
+        "lib/typed-mind-typescript/src/**",
+        "lib/typed-mind-csharp/src/**",
+        "lib/typed-mind-java/src/**",
+        "lib/typed-mind-python/src/**",
+        "lib/typed-mind-rust/src/**",
+        "lib/typed-mind-tree-sitter-common/src/**"
       ]
     },
     {
