@@ -15,11 +15,21 @@
     },
     {
       "surface": "Renderer web UI",
-      "paths": ["lib/typed-mind-renderer/src/**"]
+      "paths": [
+        "lib/typed-mind-renderer/src/**"
+      ]
     },
     {
       "surface": "CLI output",
-      "paths": ["lib/typed-mind-cli/src/**"]
+      "paths": [
+        "lib/typed-mind-cli/src/**"
+      ]
+    },
+    {
+      "surface": "Diagnostics text",
+      "paths": [
+        "lib/typed-mind/src/**"
+      ]
     },
     {
       "surface": "VS Code extension",
@@ -27,12 +37,18 @@
         "lib/typed-mind-vscode-extension/src/**",
         "lib/typed-mind-vscode-extension/syntaxes/**",
         "lib/typed-mind-vscode-extension/themes/**",
-        "lib/typed-mind-vscode-extension/language-configuration.json"
+        "lib/typed-mind-vscode-extension/language-configuration.json",
+        "lib/typed-mind-vscode-extension/package.json",
+        "lib/typed-mind-vscode-extension/icon.png"
       ]
     },
     {
-      "surface": "Published package README",
-      "paths": ["README.md", "lib/*/README.md"]
+      "surface": "Published package docs",
+      "paths": [
+        "README.md",
+        "lib/*/README.md",
+        "lib/*/CHANGELOG.md"
+      ]
     }
   ],
   "exclude": []
